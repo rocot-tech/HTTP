@@ -49,9 +49,11 @@ func main() {
 	http.HandleFunc("/pay", paylHandler)
 	http.HandleFunc("/cansel", canselHandler)
 
+	fmt.Println("Запускаю HTTP сервер!")
 	err := http.ListenAndServe(":9091", nil)
 	if err != nil {
 		fmt.Println("Произошла ошибка:", err.Error())
 	}
+	fmt.Println("Программа закончила свое выполнение!")
 
 }
