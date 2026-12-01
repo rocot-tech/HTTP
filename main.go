@@ -1,7 +1,51 @@
 package main
 
-import "net/http"
+import (
+	"fmt"
+	"net/http"
+)
+
+func paylHandler(w http.ResponseWriter, r *http.Request) {
+	str := "Новый платеж обработан!"
+	b := []byte(str)
+
+	_, err := w.Write(b)
+	if err != nil {
+		fmt.Println("Во время записи HTTP ответа произошла ошиюка:", err)
+	} else {
+		fmt.Println("Я корректно совершил оплату!")
+	}
+
+}
+
+func canselHandler(w http.ResponseWriter, r *http.Request) {
+	str := "Оплата отменена!"
+	b := []byte(str)
+
+	_, err := w.Write(b)
+	if err != nil {
+		fmt.Println("Во время записи HTTP ответа произошла ошиюка:", err)
+	} else {
+		fmt.Println("Я корректно отменил оплату!")
+	}
+
+}
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	str := "Hello, world!"
+	b := []byte(str)
+
+	_, err := w.Write(b)
+	if err != nil {
+		fmt.Println("Во время записи HTTP ответа произошла ошиюка:", err)
+	} else {
+		fmt.Println("Я корректно обработал HTTP запрос!")
+	}
+
+}
 
 func main() {
-	http.HandleFunc("", func(w http.ResponseWriter, r *http.Request) {})
+	http.HandleFunc("/defoult", handler)
+	http.HandleFunc("/pay", paylHandler)
+	http.HandleFunc("/cansel", canselHandler)
 }
