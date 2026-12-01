@@ -11,7 +11,7 @@ func paylHandler(w http.ResponseWriter, r *http.Request) {
 
 	_, err := w.Write(b)
 	if err != nil {
-		fmt.Println("Во время записи HTTP ответа произошла ошиюка:", err)
+		fmt.Println("Во время записи HTTP ответа произошла ошиюка:", err.Error())
 	} else {
 		fmt.Println("Я корректно совершил оплату!")
 	}
@@ -24,7 +24,7 @@ func canselHandler(w http.ResponseWriter, r *http.Request) {
 
 	_, err := w.Write(b)
 	if err != nil {
-		fmt.Println("Во время записи HTTP ответа произошла ошиюка:", err)
+		fmt.Println("Во время записи HTTP ответа произошла ошиюка:", err.Error())
 	} else {
 		fmt.Println("Я корректно отменил оплату!")
 	}
@@ -37,7 +37,7 @@ func handler(w http.ResponseWriter, r *http.Request) {
 
 	_, err := w.Write(b)
 	if err != nil {
-		fmt.Println("Во время записи HTTP ответа произошла ошиюка:", err)
+		fmt.Println("Во время записи HTTP ответа произошла ошиюка:", err.Error())
 	} else {
 		fmt.Println("Я корректно обработал HTTP запрос!")
 	}
@@ -48,4 +48,10 @@ func main() {
 	http.HandleFunc("/defoult", handler)
 	http.HandleFunc("/pay", paylHandler)
 	http.HandleFunc("/cansel", canselHandler)
+
+	err := http.ListenAndServe(":9091", nil)
+	if err != nil {
+		fmt.Println("Произошла ошибка:", err.Error())
+	}
+
 }
